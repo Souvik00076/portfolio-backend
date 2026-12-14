@@ -5,7 +5,8 @@ Implement one subclass per provider and pick it from settings.LLM_PROVIDER.
 """
 
 from abc import ABC, abstractmethod
-from typing import AsyncIterator, Literal
+from collections.abc import AsyncIterator
+from typing import Literal
 
 from pydantic import BaseModel
 

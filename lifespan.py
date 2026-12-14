@@ -28,8 +28,8 @@ async def lifespan(app: FastAPI):
         logger.info("✓ Postgres connected")
         await redis_client.connect()
         logger.info("✓ Redis connected")
-    except Exception as e:
-        logger.error(f"✗ Startup failed: {e}")
+    except Exception:
+        logger.exception("✗ Startup failed")
         await redis_client.close()
         await postgres.close()
         raise

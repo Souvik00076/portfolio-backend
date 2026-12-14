@@ -68,11 +68,11 @@ uvicorn main:app --reload
 ├── config.py               # pydantic-settings
 ├── dependencies.py         # Annotated DI aliases (DBPoolDep, RedisDep, AdminDep)
 ├── core/
-│   ├── db/                 # PostgresClient (asyncpg pool, pgvector registered)
-│   ├── cache/              # RedisClient (async)
-│   ├── llm/                # LLMStrategy (abstract)
-│   ├── embeddings/         # EmbeddingStrategy (abstract)
-│   └── vectorstore/        # VectorStoreStrategy + PgVectorStore
+│   ├── db/                 # postgres_client.py (asyncpg pool, pgvector registered)
+│   ├── cache/              # redis_client.py (async)
+│   ├── llm/                # llm_strategy.py (abstract)
+│   ├── embeddings/         # embedding_strategy.py (abstract)
+│   └── vectorstore/        # vector_store_strategy.py + pg_vector_store.py
 ├── routes/
 │   ├── health/
 │   ├── chat/               # chat_routes.py + schema.py

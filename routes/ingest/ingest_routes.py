@@ -21,7 +21,9 @@ async def ingest(request: IngestRequest, _: AdminDep):
       2. EmbeddingStrategy.embed_documents(chunks)
       3. PgVectorStore.add_document(...)
     """
-    raise HTTPException(status_code=status.HTTP_501_NOT_IMPLEMENTED, detail="Ingestion not implemented yet")
+    raise HTTPException(
+        status_code=status.HTTP_501_NOT_IMPLEMENTED, detail="Ingestion not implemented yet"
+    )
 
 
 @router.delete("/{document_id}")

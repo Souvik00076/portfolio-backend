@@ -19,10 +19,14 @@ async def chat(request: ChatRequest):
       2. retrieve top-k chunks      (PgVectorStore.search)
       3. build prompt with context  -> LLMStrategy.generate / stream
     """
-    raise HTTPException(status_code=status.HTTP_501_NOT_IMPLEMENTED, detail="Chat not implemented yet")
+    raise HTTPException(
+        status_code=status.HTTP_501_NOT_IMPLEMENTED, detail="Chat not implemented yet"
+    )
 
 
 @router.post("/stream")
 async def chat_stream(request: ChatRequest):
     """Streaming variant (SSE). TODO: return StreamingResponse over LLMStrategy.stream."""
-    raise HTTPException(status_code=status.HTTP_501_NOT_IMPLEMENTED, detail="Streaming not implemented yet")
+    raise HTTPException(
+        status_code=status.HTTP_501_NOT_IMPLEMENTED, detail="Streaming not implemented yet"
+    )

@@ -10,7 +10,7 @@ from typing import Any
 import asyncpg
 import numpy as np
 
-from .VectorStoreStrategy import RetrievedChunk, VectorStoreStrategy
+from .vector_store_strategy import RetrievedChunk, VectorStoreStrategy
 
 
 class PgVectorStore(VectorStoreStrategy):
@@ -39,7 +39,7 @@ class PgVectorStore(VectorStoreStrategy):
                 "INSERT INTO chunks (document_id, chunk_index, content, embedding) VALUES ($1, $2, $3, $4)",
                 [
                     (document_id, i, content, np.asarray(emb, dtype=np.float32))
-                    for i, (content, emb) in enumerate(zip(chunks, embeddings))
+                    for i, (content, emb) in enumerate(zip(chunks, embeddings, strict=True))
                 ],
             )
         return document_id
@@ -64,7 +64,9 @@ class PgVectorStore(VectorStoreStrategy):
                 source=r["source"],
                 content=r["content"],
                 score=float(r["score"]),
-                metadata=json.loads(r["metadata"]) if isinstance(r["metadata"], str) else r["metadata"],
+                metadata=json.loads(r["metadata"])
+                if isinstance(r["metadata"], str)
+                else r["metadata"],
             )
             for r in rows
         ]

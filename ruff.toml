@@ -1,0 +1,13 @@
+target-version = "py312"
+line-length = 100
+extend-exclude = ["venv"]
+
+[lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "ASYNC", "S", "SIM", "RUF", "TRY", "LOG", "G"]
+ignore = [
+  "E501",   # long lines: let the formatter handle it
+  "TRY003", # long messages in exceptions are fine
+]
+
+[lint.per-file-ignores]
+"main.py" = ["S104"]   # binding 0.0.0.0 is intended (container)

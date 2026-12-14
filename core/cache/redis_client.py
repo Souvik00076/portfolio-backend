@@ -3,7 +3,6 @@ RedisClient - Singleton async Redis connection manager.
 """
 
 import logging
-from typing import Optional
 
 from redis.asyncio import ConnectionPool, Redis
 
@@ -13,11 +12,11 @@ logger = logging.getLogger(__name__)
 
 
 class RedisClient:
-    _instance: Optional["RedisClient"] = None
+    _instance: "RedisClient | None" = None
 
     def __init__(self) -> None:
-        self._pool: Optional[ConnectionPool] = None
-        self._redis: Optional[Redis] = None
+        self._pool: ConnectionPool | None = None
+        self._redis: Redis | None = None
 
     @classmethod
     def get_instance(cls) -> "RedisClient":
@@ -50,8 +49,8 @@ class RedisClient:
     async def ping(self) -> bool:
         try:
             return bool(await self.get_connection().ping())
-        except Exception as e:
-            logger.error(f"Redis ping failed: {e}")
+        except Exception:
+            logger.exception("Redis ping failed")
             return False
 
     async def close(self) -> None:

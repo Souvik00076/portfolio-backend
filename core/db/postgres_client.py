@@ -3,7 +3,6 @@ PostgresClient - Singleton asyncpg connection pool with pgvector registered.
 """
 
 import logging
-from typing import Optional
 
 import asyncpg
 from pgvector.asyncpg import register_vector
@@ -14,10 +13,10 @@ logger = logging.getLogger(__name__)
 
 
 class PostgresClient:
-    _instance: Optional["PostgresClient"] = None
+    _instance: "PostgresClient | None" = None
 
     def __init__(self) -> None:
-        self._pool: Optional[asyncpg.Pool] = None
+        self._pool: asyncpg.Pool | None = None
 
     @classmethod
     def get_instance(cls) -> "PostgresClient":
@@ -46,8 +45,8 @@ class PostgresClient:
         try:
             async with self.get_pool().acquire() as conn:
                 return await conn.fetchval("SELECT 1") == 1
-        except Exception as e:
-            logger.error(f"Postgres ping failed: {e}")
+        except Exception:
+            logger.exception("Postgres ping failed")
             return False
 
     async def close(self) -> None:
