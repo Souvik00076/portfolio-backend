@@ -55,10 +55,29 @@ uvicorn main:app --reload
 |----------------------|--------|-------------|--------------------------------------|
 | `/health`            | GET    | none        | Liveness                             |
 | `/ready`             | GET    | none        | Readiness (Postgres + Redis)         |
-| `/chat`              | POST   | none        | Ask a question (RAG). TODO           |
-| `/chat/stream`       | POST   | none        | Streaming answer (SSE). TODO         |
+| `/chat`             | POST   | none        | Ask a question, full answer          |
+| `/chat/stream`       | POST   | none        | Ask a question, streamed over SSE    |
 | `/ingest`            | POST   | `X-API-Key` | Chunk, embed and store a document. TODO |
 | `/ingest/{id}`       | DELETE | `X-API-Key` | Delete a document. TODO              |
+
+### Chat
+
+Pick the model with `LLM_PROVIDER` (`groq` | `ollama`) and `LLM_MODEL`. Startup fails if the model, or the Groq key, is missing. Retrieval (RAG context) is not wired in yet.
+
+```bash
+curl -X POST localhost:8000/chat -H 'content-type: application/json' \
+  -d '{"message": "What projects have you built?", "history": []}'
+```
+
+`/chat/stream` sends Server-Sent Events:
+
+```
+event: token   data: {"content": "..."}     # repeated
+event: done    data: {"sources": []}
+event: error   data: {"detail": "..."}      # instead of done, on failure
+```
+
+`history` accepts only `user` and `assistant` roles, so visitors cannot inject a system prompt.
 
 ## Layout
 
@@ -76,7 +95,7 @@ uvicorn main:app --reload
 │   └── vectorstore/        # vector_store_strategy.py + pg_vector_store.py
 ├── routes/
 │   ├── health/
-│   ├── chat/               # chat_routes.py + schema.py
+│   ├── chat/               # chat_routes.py + schema.py + prompts.py
 │   └── ingest/             # ingest_routes.py + schema.py
 ├── middlewares/            # CatchAllErrorsMiddleware, require_admin
 ├── db/init/                # SQL run on first Postgres start
