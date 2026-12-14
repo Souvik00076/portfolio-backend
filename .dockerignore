@@ -1,0 +1,39 @@
+# Documentation
+README.md
+
+# Environment files
+.env
+.env.*
+
+# Virtualenvs
+venv
+.venv
+
+# Caches
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.pyd
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.cache
+
+# Docker
+Dockerfile*
+docker-compose*.yml
+
+# Git
+.git
+.gitignore
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
