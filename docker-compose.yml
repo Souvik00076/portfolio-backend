@@ -21,6 +21,8 @@ services:
       - type: bind
         source: .
         target: /app
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # reach Ollama running on the host
     develop:
       watch:
         - path: ./requirements.txt

@@ -5,6 +5,9 @@ pydantic-settings==2.7.1
 python-dotenv==1.0.1
 httpx
 
+# LLM: OpenAI SDK (also used for Groq and Ollama via their OpenAI-compatible APIs)
+openai==3.68.0
+
 # Postgres + pgvector (vector store)
 asyncpg==0.30.0
 pgvector==0.3.6

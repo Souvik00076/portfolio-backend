@@ -1,7 +1,7 @@
 """
 LLMStrategy - abstract chat-completion provider.
 
-Implement one subclass per provider and pick it from settings.LLM_PROVIDER.
+Concrete providers live next to this file; pick one with core.llm.get_llm().
 """
 
 from abc import ABC, abstractmethod
@@ -24,3 +24,7 @@ class LLMStrategy(ABC):
     @abstractmethod
     def stream(self, messages: list[ChatMessage]) -> AsyncIterator[str]:
         """Yield the completion as text chunks."""
+
+    @abstractmethod
+    async def close(self) -> None:
+        """Release network resources."""

@@ -7,7 +7,8 @@ FastAPI RAG backend for the AI portfolio. Postgres + pgvector is the vector stor
 - **FastAPI** + uvicorn
 - **Postgres 16 + pgvector**: documents, chunks, embeddings (HNSW, cosine)
 - **Redis 7**: cache / rate limiting
-- LLM and embedding providers are pluggable (`core/llm`, `core/embeddings`)
+- **LLM**: OpenAI SDK for every provider: `OpenAIStrategy`, `GroqStrategy`, `OllamaStrategy` (Groq and Ollama via their OpenAI-compatible APIs). Pick one with `LLM_PROVIDER`.
+- Embedding provider is pluggable (`core/embeddings`)
 
 ## Running
 
@@ -70,7 +71,7 @@ uvicorn main:app --reload
 ├── core/
 │   ├── db/                 # postgres_client.py (asyncpg pool, pgvector registered)
 │   ├── cache/              # redis_client.py (async)
-│   ├── llm/                # llm_strategy.py (abstract)
+│   ├── llm/                # LLMStrategy + OpenAI-compatible base, OpenAI/Groq/Ollama, factory
 │   ├── embeddings/         # embedding_strategy.py (abstract)
 │   └── vectorstore/        # vector_store_strategy.py + pg_vector_store.py
 ├── routes/
