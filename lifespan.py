@@ -12,7 +12,6 @@ from fastapi import FastAPI
 
 from core.cache import RedisClient
 from core.db import PostgresClient
-from core.llm import close_llm
 
 logger = logging.getLogger(__name__)
 
@@ -40,7 +39,6 @@ async def lifespan(app: FastAPI):
     yield
 
     logger.info("Shutting down...")
-    await close_llm()
     await redis_client.close()
     await postgres.close()
     logger.info("✓ Shutdown complete")

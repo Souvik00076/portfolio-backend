@@ -7,7 +7,6 @@ from redis.asyncio import Redis
 from config import Settings, get_settings
 from core.cache import RedisClient
 from core.db import PostgresClient
-from core.llm import LLMStrategy, get_llm
 from middlewares.require_admin import require_admin
 
 
@@ -23,4 +22,3 @@ SettingsDep = Annotated[Settings, Depends(get_settings)]
 DBPoolDep = Annotated[asyncpg.Pool, Depends(get_db_pool)]
 RedisDep = Annotated[Redis, Depends(get_redis)]
 AdminDep = Annotated[None, Depends(require_admin)]
-LLMDep = Annotated[LLMStrategy, Depends(get_llm)]

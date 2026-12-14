@@ -34,18 +34,9 @@ class Settings(BaseSettings):
     REDIS_PASSWORD: str = ""
     REDIS_MAX_CONNECTIONS: int = 10
 
-    # LLM (all providers go through the OpenAI SDK)
-    LLM_PROVIDER: str = "openai"  # openai | groq | ollama
-    LLM_MODEL: str = ""
-    LLM_TEMPERATURE: float | None = None
-    LLM_MAX_TOKENS: int | None = None
-    LLM_TIMEOUT: float = 60.0
-    LLM_MAX_RETRIES: int = 2
-    OPENAI_API_KEY: str = ""
-    OPENAI_BASE_URL: str | None = None
+    # LLM
     GROQ_API_KEY: str = ""
-    GROQ_BASE_URL: str | None = None
-    OLLAMA_BASE_URL: str | None = None
+    OLLAMA_BASE_URL: str = "http://localhost:11434/v1"
 
     # RAG
     EMBEDDING_PROVIDER: str = ""

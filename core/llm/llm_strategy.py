@@ -1,7 +1,7 @@
 """
 LLMStrategy - abstract chat-completion provider.
 
-Concrete providers live next to this file; pick one with core.llm.get_llm().
+Concrete strategies call their provider through the OpenAI SDK.
 """
 
 from abc import ABC, abstractmethod
@@ -27,4 +27,4 @@ class LLMStrategy(ABC):
 
     @abstractmethod
     async def close(self) -> None:
-        """Release network resources."""
+        """Release the underlying HTTP client."""
