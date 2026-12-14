@@ -3,6 +3,7 @@ Application settings, loaded from environment variables / .env.
 """
 
 from functools import lru_cache
+from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -35,6 +36,8 @@ class Settings(BaseSettings):
     REDIS_MAX_CONNECTIONS: int = 10
 
     # LLM
+    LLM_PROVIDER: Literal["groq", "ollama"] = "ollama"
+    LLM_MODEL: str = ""
     GROQ_API_KEY: str = ""
     OLLAMA_BASE_URL: str = "http://localhost:11434/v1"
 
